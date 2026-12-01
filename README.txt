@@ -1,0 +1,1 @@
+WIN222 WEBSITE FRONTEND PROTOTYPE\nUpload index.html, style.css and app.js to GitHub repository WIN222-WEBSITE. Connect repository to Netlify.\nIMPORTANT: This is a UI prototype only. Login/register are not real authentication yet. Do not use real passwords. No backend/database or real-money transactions are included. Next step is secure backend authentication and database.
