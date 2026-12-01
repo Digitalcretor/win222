@@ -1,9 +1,12 @@
 
 {
-  "name": "win222-auth-backend",
+  "name": "win222",
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "scripts": {
+    "build": "echo Build complete"
+  },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
     "bcryptjs": "^2.4.3",
