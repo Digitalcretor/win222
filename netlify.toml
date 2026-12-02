@@ -1,7 +1,12 @@
-
 [build]
   publish = "."
   functions = "netlify/functions"
 
 [functions]
   node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/"
+  to = "/win222-app.html"
+  status = 200
+  force = true
