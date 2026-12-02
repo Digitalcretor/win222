@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WIN222 · Free Play</title>
+<style>
+:root{--bg:#06140f;--card:#0f2a20;--line:#1c4a37;--mint:#3ee08a;--gold:#f2c14e;--text:#e9f5ee;--mute:#8fb3a1}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;padding-bottom:84px;max-width:520px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.logo{height:44px;width:44px;border-radius:10px}
+.btns{display:flex;gap:8px}
+.btn{text-decoration:none;border:1px solid var(--mint);color:var(--mint);background:none;padding:8px 14px;border-radius:10px;font-weight:600;font-size:14px}
+.btn.fill{background:var(--mint);color:#04210f}
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:16px;scrollbar-width:none}
+.slider::-webkit-scrollbar{display:none}
+.slide{flex:0 0 88%;scroll-snap-align:center;border-radius:18px;padding:22px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+.slide h2{font-size:22px;line-height:1.2}.slide p{color:#d3ecdd;font-size:13px;margin-top:6px}
+.s1{background:linear-gradient(135deg,#0f6b3f,#06251a)}
+.s2{background:linear-gradient(135deg,#7a5a12,#2a1e04)}
+.s3{background:linear-gradient(135deg,#17575e,#06222a)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none}
+.tab{flex:0 0 auto;padding:9px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mute);font-size:14px;font-weight:600}
+.tab.on{background:var(--mint);color:#04210f;border-color:var(--mint)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:20px 16px 10px}
+.sec h3{font-size:18px}.sec span{color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center;padding-bottom:10px}
+.art{aspect-ratio:1;display:grid;place-items:center;font-size:34px;font-weight:800}
+.game p{font-size:13px;font-weight:600;margin-top:8px}
+.game small{color:var(--gold);font-size:11px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#0a2018;border-top:1px solid var(--line);display:flex;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+nav a{flex:1;text-align:center;color:var(--mute);font-size:12px;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+nav a.on{color:var(--mint)}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.note{color:var(--mute);font-size:12px;text-align:center;padding:24px 16px}
+@media (prefers-reduced-motion:no-preference){.slider{scroll-behavior:smooth}}
+
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:100%;max-width:520px;transform:translate(-50%,100%);transition:transform .3s;background:#0b2519;border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:24px 20px calc(28px + env(safe-area-inset-bottom,0px));z-index:21}
+.sheet.on{transform:translate(-50%,0)}
+.sheet h2{font-size:24px}.sw{color:var(--mute);margin:6px 0 20px;font-size:14px}.sw a{color:var(--gold);font-weight:700;text-decoration:none}
+.x{position:absolute;right:16px;top:14px;background:var(--card);border:0;color:var(--text);width:34px;height:34px;border-radius:50%;font-size:18px}
+.f{display:flex;align-items:center;gap:8px;background:#04150e;border:1px solid var(--mint);border-radius:12px;padding:0 14px;height:54px;margin-bottom:14px}
+.f span{color:var(--mute);border-right:1px solid var(--line);padding-right:10px}
+.f input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-size:16px}
+.f button{background:none;border:0;color:var(--mute);font-size:13px}
+.row{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin:4px 0 18px;align-items:center}
+.row input{accent-color:var(--mint);margin-right:6px}
+.go{width:100%;height:52px;border:0;border-radius:12px;background:linear-gradient(90deg,#1fb86a,#3ee08a);color:#04210f;font-weight:800;font-size:17px}
+.go:disabled{opacity:.6}
+.err{color:#ff8a8a;font-size:14px;min-height:20px;margin-bottom:10px}
+.me{color:var(--mint);font-size:13px;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="logo.png" alt="WIN222">
+  <div class="btns" id="guest"><a class="btn" href="#" data-open="login">Login</a><a class="btn fill" href="#" data-open="register">Register</a></div><div class="btns" id="user" hidden><span class="me" id="who"></span><a class="btn" href="#" id="out">Log out</a></div>
+</header>
+
+<div class="slider">
+  <div class="slide s1"><h2>প্রতিদিন ফ্রি ডেমো কয়েন</h2><p>প্রতিদিন লগইন করে ভার্চুয়াল কয়েন নিন</p></div>
+  <div class="slide s2"><h2>বন্ধুকে ইনভাইট করুন</h2><p>প্রতিটি বন্ধুর জন্য বোনাস ডেমো কয়েন</p></div>
+  <div class="slide s3"><h2>সাপ্তাহিক লিডারবোর্ড</h2><p>সবচেয়ে বেশি স্কোর করে শীর্ষে উঠুন</p></div>
+</div>
+
+<div class="tabs">
+  <div class="tab on">Hot</div><div class="tab">New</div><div class="tab">Puzzle</div><div class="tab">Cards</div><div class="tab">Quick</div>
+</div>
+
+<div class="sec"><h3>Hot games</h3><span>ফ্রি প্লে</span></div>
+<div class="grid">
+  <div class="game"><div class="art" style="background:linear-gradient(135deg,#2ecc71,#0b5a35)">7</div><p>Lucky Seven</p><small>Free</small></div>
+  <div class="game"><div class="art" style="background:linear-gradient(135deg,#f2c14e,#8a5a00)">♠</div><p>Card Rush</p><small>Free</small></div>
+  <div class="game"><div class="art" style="background:linear-gradient(135deg,#35b6c9,#0d4650)">◎</div><p>Spin Wheel</p><small>Free</small></div>
+  <div class="game"><div class="art" style="background:linear-gradient(135deg,#e0626a,#6b1820)">▲</div><p>Sky Jump</p><small>Free</small></div>
+  <div class="game"><div class="art" style="background:linear-gradient(135deg,#9b7be0,#33196b)">◆</div><p>Gem Match</p><small>Free</small></div>
+  <div class="game"><div class="art" style="background:linear-gradient(135deg,#7ad14f,#2a5a12)">?</div><p>Quiz Time</p><small>Free</small></div>
+</div>
+
+<p class="note">WIN222 · শুধু ফ্রি প্লে · ভার্চুয়াল কয়েনের কোনো নগদ মূল্য নেই</p>
+
+<nav>
+  <a class="on" href="#"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7a3 3 0 1 1 3-3c0 1.7-3 3-3 3zM12 7a3 3 0 1 0-3-3c0 1.7 3 3 3 3z"/></svg>Offers</a>
+  <a href="#"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>Invite</a>
+  <a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Wallet</a>
+  <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</a>
+</nav>
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on')});
+document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelectorAll('nav a').forEach(x=>x.classList.remove('on'));a.classList.add('on')});
+</script>
+
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sh" role="dialog" aria-modal="true">
+  <button class="x" id="cl" aria-label="Close">×</button>
+  <h2 id="ttl">Log in to your account</h2>
+  <p class="sw"><span id="alt">Don’t have an account?</span> <a href="#" id="sw">Register</a></p>
+  <div class="f"><span>+880</span><input id="ph" type="tel" inputmode="numeric" maxlength="10" placeholder="1XXXXXXXXX" autocomplete="tel-national"></div>
+  <div class="f"><input id="pw" type="password" placeholder="Password (8+ characters)" autocomplete="current-password"><button id="eye" type="button">Show</button></div>
+  <div class="row"><label><input type="checkbox" id="rm" checked>Remember me</label></div>
+  <div class="err" id="er"></div>
+  <button class="go" id="go">Login</button>
+</div>
+<script>
+(function(){
+var mode='login',$=function(i){return document.getElementById(i)};
+var KEY='win222_token',UKEY='win222_phone';
+function get(k){return localStorage.getItem(k)||sessionStorage.getItem(k)}
+function open(m){mode=m;$('er').textContent='';var r=m==='register';
+ $('ttl').textContent=r?'Create your account':'Log in to your account';
+ $('alt').textContent=r?'Already have an account?':'Don’t have an account?';
+ $('sw').textContent=r?'Login':'Register';$('go').textContent=r?'Register':'Login';
+ $('pw').autocomplete=r?'new-password':'current-password';
+ $('ov').classList.add('on');$('sh').classList.add('on')}
+function close(){$('ov').classList.remove('on');$('sh').classList.remove('on')}
+function render(){var p=get(UKEY),t=get(KEY);
+ $('guest').hidden=!!(p&&t);$('user').hidden=!(p&&t);
+ if(p)$('who').textContent=p.slice(0,6)+'****'+p.slice(-2)}
+function api(b){return fetch('/.netlify/functions/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Something went wrong.');return d})})}
+document.querySelectorAll('[data-open]').forEach(function(a){a.onclick=function(e){e.preventDefault();open(a.dataset.open)}});
+document.querySelectorAll('nav a').forEach(function(a,i){if(i>=3)a.addEventListener('click',function(){if(!get(KEY))open('login')})});
+$('sw').onclick=function(e){e.preventDefault();open(mode==='login'?'register':'login')};
+$('cl').onclick=close;$('ov').onclick=close;
+$('eye').onclick=function(){var h=$('pw').type==='password';$('pw').type=h?'text':'password';$('eye').textContent=h?'Hide':'Show'};
+$('out').onclick=function(e){e.preventDefault();[localStorage,sessionStorage].forEach(function(s){s.removeItem(KEY);s.removeItem(UKEY)});render()};
+$('go').onclick=function(){
+ var d=$('ph').value.replace(/\D/g,'').replace(/^0/,''),phone='+880'+d,pw=$('pw').value;
+ if(!/^\+8801\d{9}$/.test(phone)){$('er').textContent='Enter a valid Bangladesh phone number.';return}
+ if(pw.length<8){$('er').textContent='Password must be at least 8 characters.';return}
+ $('er').textContent='';$('go').disabled=true;
+ var step=mode==='register'?api({action:'register',phone:phone,password:pw}):Promise.resolve();
+ step.then(function(){return api({action:'login',phone:phone,password:pw})}).then(function(r){
+  var st=$('rm').checked?localStorage:sessionStorage;st.setItem(KEY,r.token);st.setItem(UKEY,r.user.phone);
+  $('pw').value='';close();render()
+ }).catch(function(e){$('er').textContent=e.message}).then(function(){$('go').disabled=false})};
+var t=get(KEY);
+render();
+if(t)fetch('/.netlify/functions/auth',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({action:'verify'})}).then(function(r){if(!r.ok){[localStorage,sessionStorage].forEach(function(s){s.removeItem(KEY);s.removeItem(UKEY)});render()}}).catch(function(){});
+})();
+</script>
+</body>
+</html>
